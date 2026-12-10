@@ -17,6 +17,7 @@ public static class CorreoService
     private const string KClave = "SmtpClave";
     private const string KDesde = "SmtpDesde";
     private const string KSsl = "SmtpSsl";
+    private const string KSoporte = "CorreoSoporte";
 
     public record SmtpConfig(string Host, int Puerto, string Usuario, string Clave, string Desde, bool Ssl);
 
@@ -74,6 +75,25 @@ public static class CorreoService
             $"Su código de recuperación es: {codigo}\n\n" +
             $"Vence en {UsuarioService.VigenciaCodigo.TotalMinutes:0} minutos. " +
             "Si usted no solicitó este código, ignore este mensaje.\n\nGinora");
+
+    /// <summary>Correo que recibe los reportes de error y sugerencias.</summary>
+    public static string? LeerCorreoSoporte()
+    {
+        using var db = new GinoraDbContext();
+        var v = db.Configuracion.Find(KSoporte)?.Valor;
+        return string.IsNullOrWhiteSpace(v) ? null : v;
+    }
+
+    public static void GuardarCorreoSoporte(string email) => Set(KSoporte, email.Trim());
+
+    /// <exception cref="InvalidOperationException">Sin internet, sin SMTP o sin correo de soporte.</exception>
+    public static void EnviarReporte(string tipo, string asunto, string cuerpo)
+    {
+        var soporte = LeerCorreoSoporte()
+            ?? throw new InvalidOperationException(
+                "No hay correo de soporte configurado. Un administrador puede cargarlo en Pacientes → Correo.");
+        Enviar(soporte, $"[Ginora {tipo}] {asunto}", cuerpo);
+    }
 
     private static void Set(string clave, string valor)
     {

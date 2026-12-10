@@ -15,6 +15,9 @@ internal static class Program
 
         ApplicationConfiguration.Initialize();
 
+        // Errores inesperados: ofrecer reportarlos con el contexto completo.
+        Application.ThreadException += (_, e) => OfrecerReporte(e.Exception);
+
         // Ciclo de sesión: al cerrar sesión (o cerrar la ventana con el bloqueo)
         // se vuelve a la pantalla de ingreso. La app termina cuando el usuario
         // cierra la pantalla de login.
@@ -32,5 +35,16 @@ internal static class Program
             if (!main.SesionCerrada)
                 return; // cerró la ventana con la X: sale de la aplicación
         }
+    }
+
+    private static void OfrecerReporte(Exception ex)
+    {
+        var r = MessageBox.Show(
+            $"Ocurrió un error inesperado:\n\n{ex.Message}\n\n¿Desea reportarlo?",
+            "Ginora — Error", MessageBoxButtons.YesNo, MessageBoxIcon.Error);
+        if (r != DialogResult.Yes) return;
+        using var form = new FeedbackForm("Error",
+            Form.ActiveForm?.Text ?? "desconocida", ex.ToString());
+        form.ShowDialog();
     }
 }
