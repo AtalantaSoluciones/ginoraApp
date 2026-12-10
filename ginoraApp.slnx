@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="Ginora/Ginora.csproj" />
+  <Project Path="Ginora.Tests/Ginora.Tests.csproj" />
+</Solution>
