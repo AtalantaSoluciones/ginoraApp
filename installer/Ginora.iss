@@ -1,5 +1,5 @@
 #define MyAppName "Ginora"
-#define MyAppVersion "1.0.0"
+#define MyAppVersion "0.1.0-beta.1"
 #define MyAppPublisher "Ginora"
 #define MyAppExeName "Ginora.exe"
 
@@ -12,7 +12,7 @@ DefaultDirName={autopf}\Ginora
 DefaultGroupName=Ginora
 DisableProgramGroupPage=yes
 OutputDir=output
-OutputBaseFilename=GinoraSetup
+OutputBaseFilename=GinoraSetup-0.1.0-beta.1
 Compression=lzma2/ultra64
 SolidCompression=yes
 WizardStyle=modern
