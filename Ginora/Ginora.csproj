@@ -8,6 +8,7 @@
         <ImplicitUsings>enable</ImplicitUsings>
         <RootNamespace>Ginora</RootNamespace>
         <AssemblyName>Ginora</AssemblyName>
+        <Version>0.1.0-beta.1</Version>
     </PropertyGroup>
 
     <ItemGroup>
