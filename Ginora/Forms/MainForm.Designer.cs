@@ -25,6 +25,9 @@ partial class MainForm
         itemUsuarios = new ToolStripMenuItem();
         itemCorreo = new ToolStripMenuItem();
         itemCerrarSesion = new ToolStripButton();
+        menuAyuda = new ToolStripMenuItem();
+        itemReportarError = new ToolStripMenuItem();
+        itemSugerencia = new ToolStripMenuItem();
         lblCarnet = new Label();
         txtCarnet = new TextBox();
         lblPaciente = new Label();
@@ -76,7 +79,7 @@ partial class MainForm
         //
         // menuStrip
         //
-        menuStrip.Items.AddRange(new ToolStripItem[] { menuArchivo, menuPacientes, itemCerrarSesion });
+        menuStrip.Items.AddRange(new ToolStripItem[] { menuArchivo, menuPacientes, menuAyuda, itemCerrarSesion });
         menuStrip.Location = new Point(0, 0);
         menuStrip.Name = "menuStrip";
         menuStrip.Size = new Size(1040, 24);
@@ -141,6 +144,24 @@ partial class MainForm
         itemCorreo.Name = "itemCorreo";
         itemCorreo.Text = "Correo (recuperación de clave)…";
         itemCorreo.Click += itemCorreo_Click;
+        //
+        // menuAyuda
+        //
+        menuAyuda.DropDownItems.AddRange(new ToolStripItem[] { itemReportarError, itemSugerencia });
+        menuAyuda.Name = "menuAyuda";
+        menuAyuda.Text = "Ayuda";
+        //
+        // itemReportarError
+        //
+        itemReportarError.Name = "itemReportarError";
+        itemReportarError.Text = "Reportar un error…";
+        itemReportarError.Click += itemReportarError_Click;
+        //
+        // itemSugerencia
+        //
+        itemSugerencia.Name = "itemSugerencia";
+        itemSugerencia.Text = "Sugerir una mejora…";
+        itemSugerencia.Click += itemSugerencia_Click;
         //
         // itemCerrarSesion
         //
@@ -607,4 +628,7 @@ partial class MainForm
     private ToolStripStatusLabel sslUsuario;
     private ToolStripMenuItem itemUsuarios;
     private ToolStripMenuItem itemCorreo;
+    private ToolStripMenuItem menuAyuda;
+    private ToolStripMenuItem itemReportarError;
+    private ToolStripMenuItem itemSugerencia;
 }

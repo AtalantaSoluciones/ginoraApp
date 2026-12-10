@@ -21,6 +21,7 @@ public partial class SmtpConfigForm : Form
             txtDesde.Text = cfg.Desde;
             chkSsl.Checked = cfg.Ssl;
         }
+        txtSoporte.Text = CorreoService.LeerCorreoSoporte() ?? "";
         lblEstado.Text = CorreoService.HayInternet()
             ? "Conexión a internet: disponible."
             : "Sin conexión a internet: el envío no estará disponible.";
@@ -38,6 +39,7 @@ public partial class SmtpConfigForm : Form
             txtHost.Text, puerto, txtUsuario.Text, txtClave.Text,
             string.IsNullOrWhiteSpace(txtDesde.Text) ? txtUsuario.Text : txtDesde.Text,
             chkSsl.Checked);
+        CorreoService.GuardarCorreoSoporte(txtSoporte.Text);
         lblEstado.ForeColor = Color.DarkGreen;
         lblEstado.Text = "Configuración guardada.";
     }

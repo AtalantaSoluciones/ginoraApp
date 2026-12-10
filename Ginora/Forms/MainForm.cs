@@ -24,9 +24,13 @@ public partial class MainForm : Form
         ActualizarEstadoUI();
     }
 
-    // Relata en la barra inferior cada cambio que ocurre.
-    private void Informar(string mensaje) =>
+    // Relata en la barra inferior cada cambio que ocurre y lo registra
+    // en la sesión (contexto para reportar errores).
+    private void Informar(string mensaje)
+    {
         sslEstado.Text = $"{DateTime.Now:HH:mm:ss}  ·  {mensaje}";
+        Sesion.RegistrarAccion(mensaje);
+    }
 
     // Primera ejecución con DB vacía: ofrecer crear el primer paciente o importar.
     private bool _primeraVez = true;
@@ -505,6 +509,21 @@ public partial class MainForm : Form
     private void itemCorreo_Click(object? sender, EventArgs e)
     {
         using var form = new SmtpConfigForm();
+        form.ShowDialog(this);
+    }
+
+    private string PantallaActual() =>
+        "Principal" + (_paciente is { } p ? $" — paciente {p.ApellidoYNombre} (carnet {p.Carnet})" : "");
+
+    private void itemReportarError_Click(object? sender, EventArgs e)
+    {
+        using var form = new FeedbackForm("Error", PantallaActual());
+        form.ShowDialog(this);
+    }
+
+    private void itemSugerencia_Click(object? sender, EventArgs e)
+    {
+        using var form = new FeedbackForm("Sugerencia", PantallaActual());
         form.ShowDialog(this);
     }
 

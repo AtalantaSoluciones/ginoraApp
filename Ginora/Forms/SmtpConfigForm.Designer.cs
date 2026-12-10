@@ -22,6 +22,8 @@ partial class SmtpConfigForm
         txtClave = new TextBox();
         lblDesde = new Label();
         txtDesde = new TextBox();
+        lblSoporte = new Label();
+        txtSoporte = new TextBox();
         chkSsl = new CheckBox();
         lblEstado = new Label();
         btnProbar = new Button();
@@ -112,12 +114,27 @@ partial class SmtpConfigForm
         txtDesde.Size = new Size(300, 23);
         txtDesde.TabIndex = 4;
         //
+        // lblSoporte
+        //
+        lblSoporte.AutoSize = true;
+        lblSoporte.Location = new Point(20, 225);
+        lblSoporte.Name = "lblSoporte";
+        lblSoporte.Text = "Correo soporte";
+        //
+        // txtSoporte
+        //
+        txtSoporte.Location = new Point(140, 222);
+        txtSoporte.Name = "txtSoporte";
+        txtSoporte.PlaceholderText = "recibe reportes y sugerencias";
+        txtSoporte.Size = new Size(300, 23);
+        txtSoporte.TabIndex = 5;
+        //
         // chkSsl
         //
         chkSsl.AutoSize = true;
         chkSsl.Checked = true;
         chkSsl.CheckState = CheckState.Checked;
-        chkSsl.Location = new Point(140, 222);
+        chkSsl.Location = new Point(140, 252);
         chkSsl.Name = "chkSsl";
         chkSsl.TabIndex = 5;
         chkSsl.Text = "Usar conexión segura (SSL/TLS)";
@@ -125,13 +142,13 @@ partial class SmtpConfigForm
         // lblEstado
         //
         lblEstado.ForeColor = Color.DimGray;
-        lblEstado.Location = new Point(20, 252);
+        lblEstado.Location = new Point(20, 280);
         lblEstado.Name = "lblEstado";
         lblEstado.Size = new Size(430, 40);
         //
         // btnProbar
         //
-        btnProbar.Location = new Point(140, 300);
+        btnProbar.Location = new Point(140, 328);
         btnProbar.Name = "btnProbar";
         btnProbar.Size = new Size(180, 34);
         btnProbar.TabIndex = 6;
@@ -140,7 +157,7 @@ partial class SmtpConfigForm
         //
         // btnGuardar
         //
-        btnGuardar.Location = new Point(330, 300);
+        btnGuardar.Location = new Point(330, 328);
         btnGuardar.Name = "btnGuardar";
         btnGuardar.Size = new Size(110, 34);
         btnGuardar.TabIndex = 7;
@@ -150,7 +167,7 @@ partial class SmtpConfigForm
         // btnCerrar
         //
         btnCerrar.DialogResult = DialogResult.Cancel;
-        btnCerrar.Location = new Point(350, 350);
+        btnCerrar.Location = new Point(350, 378);
         btnCerrar.Name = "btnCerrar";
         btnCerrar.Size = new Size(90, 30);
         btnCerrar.TabIndex = 8;
@@ -160,7 +177,7 @@ partial class SmtpConfigForm
         //
         AutoScaleMode = AutoScaleMode.Font;
         CancelButton = btnCerrar;
-        ClientSize = new Size(460, 395);
+        ClientSize = new Size(460, 425);
         Controls.Add(lblIntro);
         Controls.Add(lblHost);
         Controls.Add(txtHost);
@@ -172,6 +189,8 @@ partial class SmtpConfigForm
         Controls.Add(txtClave);
         Controls.Add(lblDesde);
         Controls.Add(txtDesde);
+        Controls.Add(lblSoporte);
+        Controls.Add(txtSoporte);
         Controls.Add(chkSsl);
         Controls.Add(lblEstado);
         Controls.Add(btnProbar);
@@ -200,6 +219,8 @@ partial class SmtpConfigForm
     private TextBox txtClave;
     private Label lblDesde;
     private TextBox txtDesde;
+    private Label lblSoporte;
+    private TextBox txtSoporte;
     private CheckBox chkSsl;
     private Label lblEstado;
     private Button btnProbar;
